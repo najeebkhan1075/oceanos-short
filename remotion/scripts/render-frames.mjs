@@ -10,14 +10,57 @@
 // uses its own installed browser (GitHub Actions: `npx remotion browser ensure`).
 // Progress is written to <framesDir>/progress.json after every sub-batch.
 import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
 import path from "node:path";
+import { execSync } from "node:child_process";
 import { renderFrames, selectComposition } from "@remotion/renderer";
 
-const [framesDir, range, compId = "OceanosShort"] = process.argv.slice(2);
+// Two modes:
+// 1) args mode: SERVE_URL=... node render-frames.mjs <framesDir> <a-b> [compId]
+// 2) env mode (GitHub workflow variant): CHUNK_START/CHUNK_END/SCALE set, no
+//    args — bundle + serve locally, render, and also copy frames to
+//    out/frames/%05d.png for the stitch job.
+const envMode = !process.argv[2] && process.env.CHUNK_START !== undefined;
+let [framesDir, range, compId = "OceanosShort"] = process.argv.slice(2);
+if (envMode) {
+  framesDir = "out/frames-raw";
+  range = `${process.env.CHUNK_START}-${process.env.CHUNK_END}`;
+}
 if (!framesDir || !range) throw new Error("usage: render-frames.mjs <framesDir> <a-b> [compId]");
-const serveUrl = process.env.SERVE_URL;
-if (!serveUrl) throw new Error("SERVE_URL env required");
-const rawBrowserExecutable = process.env.CHROME_BIN || undefined;
+let serveUrl = process.env.SERVE_URL;
+let httpServer = null;
+if (!serveUrl) {
+  const { bundle } = await import("@remotion/bundler");
+  const bundleDir = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
+  const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".woff": "font/woff", ".woff2": "font/woff2", ".mp3": "audio/mpeg", ".wav": "audio/wav" };
+  httpServer = http.createServer((req, res) => {
+    const urlPath = decodeURIComponent(req.url.split("?")[0]);
+    const file = path.join(bundleDir, urlPath === "/" ? "index.html" : urlPath);
+    if (!file.startsWith(bundleDir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { "Content-Type": mime[path.extname(file)] || "application/octet-stream" });
+    fs.createReadStream(file).pipe(res);
+  });
+  await new Promise((r) => httpServer.listen(8931, "127.0.0.1", r));
+  serveUrl = "http://127.0.0.1:8931";
+  console.log(`bundled+serving ${bundleDir} at ${serveUrl}`);
+}
+let rawBrowserExecutable = process.env.CHROME_BIN || undefined;
+if (!rawBrowserExecutable) {
+  const cacheDir = path.join(os.homedir(), ".cache", "remotion");
+  const findChrome = () => {
+    try {
+      const out = execSync(`find "${cacheDir}" -name chrome-headless-shell -type f 2>/dev/null | head -1`, { encoding: "utf8" }).trim();
+      return out || undefined;
+    } catch { return undefined; }
+  };
+  rawBrowserExecutable = findChrome();
+  if (!rawBrowserExecutable) {
+    execSync("npx remotion browser ensure", { stdio: "inherit" });
+    rawBrowserExecutable = findChrome();
+  }
+  if (rawBrowserExecutable) console.log(`chrome: ${rawBrowserExecutable}`);
+}
 // Chrome 139+ blocks software WebGL without --enable-unsafe-swiftshader,
 // and Remotion 4.0.340 ChromiumOptions has no `args` field to pass it.
 // Wrap the Chrome binary so every launch gets the flag.
@@ -44,7 +87,19 @@ const writeProgress = () => {
   const done = fs.readdirSync(framesDir).filter((f) => /^element-\d+\.jpeg$/.test(f)).length;
   fs.writeFileSync(progressPath, JSON.stringify({ range: [A, B], total: TOTAL, done, lastFrame: Math.max(A, ...[...existing]), updatedAt: new Date().toISOString() }, null, 1));
 };
-if (missing.length === 0) { writeProgress(); console.log("all frames already saved — nothing to render"); process.exit(0); }
+const finishEnvMode = () => {
+  if (!envMode) return;
+  fs.mkdirSync("out/frames", { recursive: true });
+  let n = 0;
+  for (let f = A; f <= B; f++) {
+    const src = path.join(framesDir, `element-${f}.jpeg`);
+    if (!fs.existsSync(src)) throw new Error(`missing frame ${f}`);
+    fs.copyFileSync(src, path.join("out/frames", `${String(f).padStart(5, "0")}.png`));
+    n++;
+  }
+  console.log(`env mode: copied ${n} frames to out/frames/%05d.png`);
+};
+if (missing.length === 0) { writeProgress(); finishEnvMode(); console.log("all frames already saved — nothing to render"); process.exit(0); }
 
 const composition = await selectComposition({ serveUrl, id: compId, ...(browserExecutable ? { browserExecutable } : {}), chromiumOptions: { gl: "swangle" } });
 const t0 = Date.now();
@@ -73,3 +128,5 @@ for (const batch of batches) {
 }
 const secs = (Date.now() - t0) / 1000;
 console.log(`\nFRAMES done ${framesDir} range=${range} rendered=${missing.length} seconds=${secs.toFixed(1)} sec_per_frame=${(secs / Math.max(1, missing.length)).toFixed(2)}`);
+finishEnvMode();
+if (httpServer) httpServer.close();
