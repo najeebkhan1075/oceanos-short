@@ -1,0 +1,126 @@
+{
+ "full_duration": 62.209375,
+ "sentence_sum_raw": 67.54471,
+ "scale": 0.9210103204233168,
+ "sentences": [
+  {
+   "sentence": "When the cruise ship Oceanos sank, her captain left early.",
+   "start": 0.0,
+   "end": 2.935,
+   "duration": 2.935,
+   "words": 10
+  },
+  {
+   "sentence": "Her guitarist stayed, took command, and saved every single person aboard.",
+   "start": 2.935,
+   "end": 6.553,
+   "duration": 3.618,
+   "words": 11
+  },
+  {
+   "sentence": "On the third of August, nineteen ninety-one, Oceanos sailed from East London toward Durban, with five hundred and seventy-one people aboard.",
+   "start": 6.553,
+   "end": 12.19,
+   "duration": 5.637,
+   "words": 21
+  },
+  {
+   "sentence": "A storm was already throwing thirty-foot waves at her.",
+   "start": 12.19,
+   "end": 14.607,
+   "duration": 2.417,
+   "words": 9
+  },
+  {
+   "sentence": "Then a muffled explosion sounded below, seawater burst into the engine room, and the generators shut down.",
+   "start": 14.607,
+   "end": 19.535,
+   "duration": 4.928,
+   "words": 17
+  },
+  {
+   "sentence": "Water spread through pipes and open portholes, the ship began to list, and no alarm was ever raised.",
+   "start": 19.535,
+   "end": 24.598,
+   "duration": 5.064,
+   "words": 18
+  },
+  {
+   "sentence": "Luckily, guitarist Moss Hills, his wife Tracy, and the other entertainers went looking for answers.",
+   "start": 24.598,
+   "end": 28.735,
+   "duration": 4.136,
+   "words": 15
+  },
+  {
+   "sentence": "Unluckily, they found the bridge empty, and some crew had already gone.",
+   "start": 28.735,
+   "end": 32.27,
+   "duration": 3.536,
+   "words": 12
+  },
+  {
+   "sentence": "The entertainers launched lifeboats, calmed the passengers with music, and Moss kept calling mayday until another ship finally answered.",
+   "start": 32.27,
+   "end": 38.098,
+   "duration": 5.828,
+   "words": 19
+  },
+  {
+   "sentence": "It is like a bucket with a hole near the bottom.",
+   "start": 38.098,
+   "end": 40.379,
+   "duration": 2.28,
+   "words": 11
+  },
+  {
+   "sentence": "One leak is bad enough, but every extra opening lets the water win faster.",
+   "start": 40.379,
+   "end": 43.887,
+   "duration": 3.508,
+   "words": 14
+  },
+  {
+   "sentence": "Three hours later, South African helicopters arrived and winched people from the tilting deck, while lifeboats carried others to safety.",
+   "start": 43.887,
+   "end": 49.634,
+   "duration": 5.746,
+   "words": 20
+  },
+  {
+   "sentence": "All five hundred and seventy-one people survived.",
+   "start": 49.634,
+   "end": 51.859,
+   "duration": 2.226,
+   "words": 7
+  },
+  {
+   "sentence": "The captain, who was among the first lifted away, was later found negligent.",
+   "start": 51.859,
+   "end": 55.45,
+   "duration": 3.59,
+   "words": 13
+  },
+  {
+   "sentence": "Moss even rescued the captain's dog and released his canary.",
+   "start": 55.45,
+   "end": 58.413,
+   "duration": 2.963,
+   "words": 10
+  },
+  {
+   "sentence": "The captain left his ship.",
+   "start": 58.413,
+   "end": 60.065,
+   "duration": 1.653,
+   "words": 5
+  },
+  {
+   "sentence": "The band stayed, and brought everyone home.",
+   "start": 60.065,
+   "end": 62.209,
+   "duration": 2.144,
+   "words": 7
+  }
+ ]
+}

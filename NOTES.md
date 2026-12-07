@@ -1,0 +1,7 @@
+# Build notes
+- Facts verified 2026-12-06 (Wikipedia MTS Oceanos/Yiannis Avranas, World of Cruising): sank 4 Aug 1991 off Wild Coast, 571 aboard all rescued no casualties, 40kn winds 9m swells, sea-chest leak flooding generators, no alarm, portholes open, entertainers Moss/Tracy Hills + Julian Butler + Robin Boltman launched lifeboats, found bridge empty, mayday, music calmed passengers, helicopters ~3h later (16, 225 hoisted), captain among first winched, negligence 1992, Moss rescued captain dog + released canary.
+- Template typhoon-cobra-short; white cruise ship dark-blue hull orange lifeboats listing/sinking, storm rain/spray, deck entertainers, bucket toy-boat analogy shot7, yellow rescue helicopter winching shot8, shore wreath 9/10. Everyone survived, heroism centred.
+- Script 219 words 17 sentences, voice avocado_v2:vdc_3756 speed135, 62.209s, 1866 frames, scale 0.9210. Mix -14.0 LUFS, true peak -1.2 dBTP, music +3 / SFX -6.
+- Shots: 0-197 hook listing, 197-366 sailing, 366-586 storm/explosion, 586-738 list/no alarm, 738-968 entertainers/empty bridge, 968-1143 lifeboats/mayday, 1143-1317 bucket analogy, 1317-1489 helicopters, 1489-1664 all survived, 1664-1866 callback.
+- Fix rounds: spray slabs shrunk, shot8 camera inside funnel -> dedicated wide SH8 + heli lowered, shot9 boat hidden + rescue-boat cabin foreground removed, pushK starts reset per shot.
+- On finish verify exactly 1866 frames, 1440x2560, 30fps, ending, blackdetect; save out/oceanos/video.mp4; Release v1.0; numbered delivery + Drive "3D 2k shorts" + title/hashtags.

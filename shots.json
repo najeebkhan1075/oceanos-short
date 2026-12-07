@@ -1,0 +1,13 @@
+{
+ "duration_s": 62.209,
+ "flash": [197, 201],
+ "fps": 30,
+ "note": "1 hook cruise ship listing in storm, 2 sailing East London to Durban deck crowd, 3 storm explosion flooding, 4 list deepens no alarm, 5 entertainers search golden deck, 6 lifeboats music mayday golden, 7 bucket toy-boat analogy, 8 helicopters winching, 9 all survived rescue shore wreath, 10 callback sinking golden memorial",
+ "shots": [
+  {"id": 1, "a": 0, "b": 197}, {"id": 2, "a": 197, "b": 366},
+  {"id": 3, "a": 366, "b": 586}, {"id": 4, "a": 586, "b": 738},
+  {"id": 5, "a": 738, "b": 968}, {"id": 6, "a": 968, "b": 1143},
+  {"id": 7, "a": 1143, "b": 1317}, {"id": 8, "a": 1317, "b": 1489},
+  {"id": 9, "a": 1489, "b": 1664}, {"id": 10, "a": 1664, "b": 1866}
+ ]
+}
