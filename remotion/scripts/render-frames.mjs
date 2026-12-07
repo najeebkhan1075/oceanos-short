@@ -92,8 +92,11 @@ const finishEnvMode = () => {
   fs.mkdirSync("out/frames", { recursive: true });
   let n = 0;
   for (let f = A; f <= B; f++) {
-    const src = path.join(framesDir, `element-${f}.jpeg`);
-    if (!fs.existsSync(src)) throw new Error(`missing frame ${f}`);
+    // Remotion pads element-<N> to the width of the batch/range end
+    // (e.g. element-094, element-0996) — accept any padding.
+    const candidates = [0, 2, 3, 4, 5, 6].map((w) => path.join(framesDir, `element-${String(f).padStart(w, "0")}.jpeg`));
+    const src = candidates.find((c) => fs.existsSync(c));
+    if (!src) throw new Error(`missing frame ${f}`);
     fs.copyFileSync(src, path.join("out/frames", `${String(f).padStart(5, "0")}.png`));
     n++;
   }
